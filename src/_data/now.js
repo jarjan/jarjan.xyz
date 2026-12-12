@@ -1,6 +1,14 @@
 // Newest first; the first one shows on the home page. url is optional.
 export default [
   {
+    date: new Date("2026-12-13"),
+    url: 'https://github.com/jarjan/sundaycoding/tree/master/adventodcode/2026',
+    text: {
+      en: "trying to solve all Advend of Code 2026 puzzles",
+      kk: "Advend of Code 2026 сұрақтарын шығаруға тырысып жатырм",
+    },
+  },
+  {
     date: new Date("2026-11-16"),
     url: null,
     text: {
