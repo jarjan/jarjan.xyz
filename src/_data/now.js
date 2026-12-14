@@ -4,8 +4,8 @@ export default [
     date: new Date("2026-12-13"),
     url: 'https://github.com/jarjan/sundaycoding/tree/master/adventodcode/2026',
     text: {
-      en: "trying to solve all Advend of Code 2026 puzzles",
-      kk: "Advend of Code 2026 сұрақтарын шығаруға тырысып жатырм",
+      en: "trying to solve all Advent of Code 2026 puzzles",
+      kk: "Advent of Code 2026 сұрақтарын шығаруға тырысып жатырм",
     },
   },
   {
