@@ -32,11 +32,13 @@ jobs:
           name: site
           path: _site
       # Production lags behind PRs; 403/429 are bot blocks
+      # Archived versions (/<year>/) are frozen, dead links there are expected
       - uses: lycheeverse/lychee-action@v2
         with:
           args: >-
             --no-progress
             --root-dir "${{ github.workspace }}/_site"
             --exclude "^https://jarjan\.xyz"
+            --exclude-path "_site/[0-9]{4}/"
             --accept "200..=299,403,429"
             "_site/**/*.html"
