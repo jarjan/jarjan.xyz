@@ -43,3 +43,20 @@
 .masthead-avatar {
   max-width: 150px;
 }
+
+.main-column {
+  max-width: 900px;
+}
+
+/* Language dots were inline styles from _data/colors.json */
+.lang-typescript {
+  background-color: #2b7489;
+}
+
+.lang-html {
+  background-color: #e34c26;
+}
+
+.lang-javascript {
+  background-color: #f1e05a;
+}
