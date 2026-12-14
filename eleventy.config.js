@@ -2,11 +2,20 @@ import pluginRss from "@11ty/eleventy-plugin-rss";
 import pluginLightningCSS from "@11tyrocks/eleventy-plugin-lightningcss";
 import pluginSitemap from "@quasibit/eleventy-plugin-sitemap";
 import pluginTimeToRead from "eleventy-plugin-time-to-read";
+import { readdirSync } from "node:fs";
 import htmlmin from "html-minifier-terser";
 import pluginToc from "./_config/toc.js";
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/static": "./" });
+
+  // Archived versions, see src/archive/archive.11tydata.js
+  for (const year of readdirSync("src/archive", { withFileTypes: true })) {
+    if (!year.isDirectory()) continue;
+    eleventyConfig.addPassthroughCopy({ [`src/archive/${year.name}/static`]: year.name });
+  }
+  eleventyConfig.ignores.add("src/archive/*/static/**");
+  eleventyConfig.ignores.add("src/archive/*/_layouts/**");
 
   eleventyConfig.addFilter("isoDate", (date) => date.toISOString().slice(0, 10));
   eleventyConfig.addFilter("lastUpdated", (posts) =>

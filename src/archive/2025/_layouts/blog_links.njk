@@ -1,0 +1,5 @@
+{%- for blogpost in collections.archive2025 | reverse -%}
+  <a href="{{ blogpost.url }}">{{ blogpost.data.title }}</a>
+  <small>{{ blogpost.data.lang }} | {{ blogpost.date.toLocaleDateString("kk-KZ") }}</small>
+  <br/>
+{%- endfor -%}

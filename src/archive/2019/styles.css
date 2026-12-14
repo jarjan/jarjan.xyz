@@ -1,0 +1,62 @@
+/* assets/styles.scss (Primer itself is vendored as primer.css) */
+
+/* If a user adds a custom font, this component will stop it from bleeding into GitHub components: */
+.github-component {
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol !important;
+}
+
+.repo-language-color {
+  filter: brightness(125%) !important;
+  border-radius: 50%;
+  display: inline-block;
+  height: 12px;
+  position: relative;
+  top: 2px;
+  width: 12px;
+}
+
+.emoji {
+  width: 18px;
+  height: auto;
+  vertical-align: middle;
+}
+
+.article h1,
+.article h2,
+.article h3,
+.article h4,
+.article .highlight {
+  margin-bottom: 16px;
+}
+
+.article blockquote {
+  color: #6a737d;
+  border-left: 2px solid #959da5;
+  padding-left: 16px;
+}
+
+/* Were inline style attributes, which the site's CSP blocks */
+.dark-bg {
+  background-color: #2f363d !important;
+}
+
+.masthead-avatar {
+  max-width: 150px;
+}
+
+.main-column {
+  max-width: 900px;
+}
+
+/* Language dots were inline styles from _data/colors.json */
+.lang-typescript {
+  background-color: #2b7489;
+}
+
+.lang-html {
+  background-color: #e34c26;
+}
+
+.lang-javascript {
+  background-color: #f1e05a;
+}
