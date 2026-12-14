@@ -156,4 +156,4 @@ lang: kk
 [berlin-permit]: https://service.berlin.de/dienstleistung/324269/en/
 [berlin-negativbescheinigung]:https://www.berlin.de/einwanderung/ueber-uns/kontakt/artikel.1394181.php?hl=en-GB
 [de-kindergeld]: https://web.arbeitsagentur.de/opal/kgo-antraggeburt-ui/auswahl
-[de-elterngeld]: https://www.elterngeld-digital.de/
+[de-elterngeld]: https://service.berlin.de/dienstleistung/326079/
