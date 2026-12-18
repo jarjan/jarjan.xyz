@@ -191,7 +191,7 @@
 
 @media (min-width: 1000px) {
   .content:has(.been) {
-    --page-width: 64rem;
+    max-width: 64rem;
   }
 
   .been {
@@ -203,6 +203,15 @@
       "home home"
       "globe places";
     column-gap: 2rem;
+  }
+
+  /* In line with the header */
+  .been__title,
+  .been__stats,
+  .been__home {
+    justify-self: center;
+    width: 100%;
+    max-width: calc(var(--page-width) - 2rem);
   }
 
   .been__title {
