@@ -190,7 +190,7 @@
 }
 
 @media (min-width: 1000px) {
-  body:has(.been) {
+  .content:has(.been) {
     --page-width: 64rem;
   }
 
