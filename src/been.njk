@@ -18,8 +18,11 @@ permalink: /been/
     <span><strong>{{ places.cities.length }}</strong> cities</span>
     <span><strong>{{ regionCount }}</strong> regions</span>
   </p>
+  <p class="been__desc">
+    I am not much of a traveler, but thanks to Schengen, I was able to visit so many places.
+  </p>
   <p class="been__home">
-    Living in <button type="button" class="been__city" data-city="{{ places.home.name }}">{{ places.home.name }}</button>, {{ places.home.country }} <span aria-hidden="true">{{ places.home.flag }}</span>
+    Currently living in <button type="button" class="been__city" data-city="{{ places.home.name }}">{{ places.home.name }}</button>, {{ places.home.country }} <span aria-hidden="true">{{ places.home.flag }}</span>
   </p>
 
   <figure class="globe">

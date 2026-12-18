@@ -38,8 +38,13 @@
   color: var(--text);
 }
 
+.been_desc {
+  color: var(--text);
+}
+
 .been__home {
   color: var(--muted);
+  font-size: .85rem;
 }
 
 .globe {
@@ -200,14 +205,15 @@
     grid-template-areas:
       "title title"
       "stats stats"
+      "desc desc"
       "home home"
       "globe places";
     column-gap: 2rem;
   }
 
-  /* In line with the header */
   .been__title,
   .been__stats,
+  .been__desc,
   .been__home {
     justify-self: center;
     width: 100%;
@@ -220,6 +226,11 @@
 
   .been__stats {
     grid-area: stats;
+  }
+
+
+  .been__desc {
+    grid-area: desc;
   }
 
   .been__home {
