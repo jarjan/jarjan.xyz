@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>jarjan.xyz – блог Жаржана</title>
+    <description>Блог Жаржана про фронтенд и всякое.
+</description>
+    <link>https://jarjan.xyz/archive/2016/</link>
+    <atom:link href="https://jarjan.xyz/archive/2016/feed.xml" rel="self" type="application/rss+xml"/>
+    <pubDate>Thu, 03 Mar 2016 08:18:09 +0000</pubDate>
+    <lastBuildDate>Thu, 03 Mar 2016 08:18:09 +0000</lastBuildDate>
+    <generator>Jekyll v3.0.3</generator>
+    
+      <item>
+        <title>Лайфхак для номера телефона на сайте</title>
+        <description>&lt;p&gt;На прошлой неделе в субботу я работал в офисе. В один момент зазвонил телефон. Так как кроме меня никого не было, то пришлось ответить, поговорить с пользователем и помочь его проблеме.&lt;/p&gt;
+
+&lt;p&gt;Тогда я задумался о том, что наверняка немало людей в нерабочее время звонит на наш номер, так как он указан на всех страницах в футере. Добавление времени работы не совсем правильное решение, так как у разных пользователей разные временные зоны. Нужно делать колл-центр круглосуточным или же переадресовывать номер кому-то на мобильный.&lt;/p&gt;
+
+&lt;p&gt;Обдумав эту проблему, я пришел к простому решению, надо просто показывать номер телефона только в рабочее время. Сделал я это примерно так:&lt;/p&gt;
+
+&lt;figure class=&quot;highlight&quot;&gt;&lt;pre&gt;&lt;code class=&quot;language-php&quot; data-lang=&quot;php&quot;&gt;&lt;span class=&quot;nt&quot;&gt;&amp;lt;a&lt;/span&gt; &lt;span class=&quot;na&quot;&gt;href=&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;tel:+77272220202&quot;&lt;/span&gt;
+  &lt;span class=&quot;cp&quot;&gt;&amp;lt;?=&lt;/span&gt;&lt;span class=&quot;nb&quot;&gt;date&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s1&quot;&gt;&#39;H&#39;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;gt;=&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;8&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class=&quot;nb&quot;&gt;date&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s1&quot;&gt;&#39;H&#39;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;lt;=&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;19&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;?&lt;/span&gt; &lt;span class=&quot;s1&quot;&gt;&#39;&#39;&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;s1&quot;&gt;&#39;hidden&#39;&lt;/span&gt;&lt;span class=&quot;cp&quot;&gt;?&amp;gt;&lt;/span&gt;
+ &lt;span class=&quot;nt&quot;&gt;&amp;gt;&lt;/span&gt;
+  8 (727) 222 0202
+&lt;span class=&quot;nt&quot;&gt;&amp;lt;/a&amp;gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+
+&lt;p&gt;Где в &lt;code class=&quot;highlighter-rouge&quot;&gt;date(&#39;H&#39;) &amp;gt;= 8 &amp;amp;&amp;amp; date(&#39;H&#39;) &amp;lt;= 19&lt;/code&gt; проверяется, что сейчас время между 8 утра и 7 вечера. А благодаря аттрибуту &lt;code class=&quot;highlighter-rouge&quot;&gt;hidden&lt;/code&gt; номер телефона на сайте скрывается.&lt;/p&gt;
+
+&lt;p&gt;UPD. Есть менее радикальный метод, делать телефон тусклым или полупрозрачным.&lt;/p&gt;
+</description>
+        <pubDate>Tue, 27 Oct 2015 00:00:00 +0000</pubDate>
+        <link>https://jarjan.xyz/archive/2016/callcenter-lifehack/</link>
+        <guid isPermaLink="true">https://jarjan.xyz/archive/2016/callcenter-lifehack/</guid>
+        
+        
+      </item>
+    
+      <item>
+        <title>Привет, Мир!</title>
+        <description>&lt;p&gt;Так-с, первый пост.&lt;/p&gt;
+
+&lt;p&gt;Это не первый мой блог. Я раньше часто начинал и забрасывал писать. Последняя &lt;a href=&quot;http://jarjan.tumblr.com&quot;&gt;моя попытка&lt;/a&gt; все еще в сети лежит. Там я делился наблюдениями и философскими изречениями. Но такого не будет тут.&lt;/p&gt;
+
+&lt;p&gt;В новом блоге будет меньше абстракции и больше жизненного. Буду писать про работу, про индустрию, ну и про свою жизнь. Надеюсь все получится.&lt;/p&gt;
+
+&lt;p&gt;п.с. Если нашли ошибку, а они часто будут, так как я плох в русском, то пишите в личку в твиттере, она открыта для всех ;)&lt;/p&gt;
+</description>
+        <pubDate>Fri, 09 Oct 2015 00:00:00 +0000</pubDate>
+        <link>https://jarjan.xyz/archive/2016/hello-world/</link>
+        <guid isPermaLink="true">https://jarjan.xyz/archive/2016/hello-world/</guid>
+        
+        
+      </item>
+    
+  </channel>
+</rss>

@@ -4,7 +4,7 @@
 body {
   height: calc(100vh - 4em);
   background-color: #060606;
-  background-image: url(/2018/img/dark.jpg);
+  background-image: url(/archive/2018/img/dark.jpg);
   background-size: contain;
   background-position: center right;
   background-repeat: no-repeat;

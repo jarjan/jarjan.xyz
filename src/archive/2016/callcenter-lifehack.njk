@@ -1,0 +1,38 @@
+---
+layout: ../archive/2016/_layouts/base.njk
+title: "Лайфхак для номера телефона на сайте"
+description: "На прошлой неделе в субботу я работал в офисе. В один момент зазвонил телефон. Так как кроме меня никого не было, то пришлось ответить, поговорить с пользова..."
+---
+
+<div class="post">
+
+  <header class="post-header">
+    <h1 class="post-title">Лайфхак для номера телефона на сайте</h1>
+    <p class="post-meta">Oct 27, 2015</p>
+  </header>
+
+  <article class="post-content">
+    <p>На прошлой неделе в субботу я работал в офисе. В один момент зазвонил телефон. Так как кроме меня никого не было, то пришлось ответить, поговорить с пользователем и помочь его проблеме.</p>
+
+<p>Тогда я задумался о том, что наверняка немало людей в нерабочее время звонит на наш номер, так как он указан на всех страницах в футере. Добавление времени работы не совсем правильное решение, так как у разных пользователей разные временные зоны. Нужно делать колл-центр круглосуточным или же переадресовывать номер кому-то на мобильный.</p>
+
+<p>Обдумав эту проблему, я пришел к простому решению, надо просто показывать номер телефона только в рабочее время. Сделал я это примерно так:</p>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="nt">&lt;a</span> <span class="na">href=</span><span class="s">"tel:+77272220202"</span>
+  <span class="cp">&lt;?=</span><span class="nb">date</span><span class="p">(</span><span class="s1">'H'</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">8</span> <span class="o">&amp;&amp;</span> <span class="nb">date</span><span class="p">(</span><span class="s1">'H'</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">19</span> <span class="o">?</span> <span class="s1">''</span> <span class="o">:</span> <span class="s1">'hidden'</span><span class="cp">?&gt;</span>
+ <span class="nt">&gt;</span>
+  8 (727) 222 0202
+<span class="nt">&lt;/a&gt;</span></code></pre></figure>
+
+<p>Где в <code class="highlighter-rouge">date('H') &gt;= 8 &amp;&amp; date('H') &lt;= 19</code> проверяется, что сейчас время между 8 утра и 7 вечера. А благодаря аттрибуту <code class="highlighter-rouge">hidden</code> номер телефона на сайте скрывается.</p>
+
+<p>UPD. Есть менее радикальный метод, делать телефон тусклым или полупрозрачным.</p>
+
+  </article>
+
+  <aside class="post-share">
+    <div class="share-twitter">
+      <a href="https://twitter.com/share" class="twitter-share-button" data-via="jarjan">Tweet</a>
+    </div>
+  </aside>
+</div>

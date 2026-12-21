@@ -10,3 +10,10 @@
 /blog / 301
 /blog/ / 301
 
+/2018 /archive/2018/ 301
+/2019 /archive/2019/ 301
+/2025 /archive/2025/ 301
+
+/2018/* /archive/2018/:splat 301
+/2019/* /archive/2019/:splat 301
+/2025/* /archive/2025/:splat 301

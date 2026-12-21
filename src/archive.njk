@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+title: Old websites
+description: "Previous versions of Zharzhan Kulmyrza's website, from 2011 on."
+lang: en
+versions:
+  - { name: 2025, description: "second iteration of 2020 version, dropped Tailwind" }
+  - { name: 2020, description: "complete refactor built with Eleventy and Tailwind" }
+  - { name: 2019, description: "lazily created website using Github Pages template" }
+  - { name: 2018, description: "simple dark one-pager, built with Vue, dropped blogging" }
+  - { name: 2016, description: "tried to blog in Russian, built with Jekyll(started using jarjan.xyz)" }
+  - { name: 2015, description: "first website, used jorj.me initially" }
+  - { name: tumblr, description: "tumblr (blog)notes in Russian from 2011 to 2013, used to be on notes.jorj.me" }
+---
+
+<div class="page">
+  <section id="archive">
+    <h2>{{ title }}</h2>
+    <p>Welcome to the archive of my old personal websites/blogs. Current website is actually third iteration of complete refactor that I did in 2020.</p>
+    <ul class="post-list project-list">
+    {%- for version in versions %}
+      <li>
+        <a href="/archive/{{ version.name }}/">{{ version.name }}</a>
+        <span class="project-list__desc">{{ version.description }}</span>
+      </li>
+    {%- endfor %}
+    </ul>
+  </section>
+</div>

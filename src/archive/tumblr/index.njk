@@ -1,0 +1,17 @@
+---
+layout: ../archive/tumblr/_layouts/base.njk
+pagination:
+  data: posts
+  size: 10
+  alias: entries
+permalink: "/archive/tumblr/{% if pagination.pageNumber %}page/{{ pagination.pageNumber + 1 }}/{% endif %}index.html"
+---
+{% import "./_layouts/macros.njk" as macros %}
+{% for post in entries %}
+  {{ macros.entry(post) }}
+{% endfor %}
+<nav class="pager">
+  {% if pagination.href.previous %}<a href="{{ pagination.href.previous }}">← позже</a>{% endif %}
+  <span>{{ pagination.pageNumber + 1 }} / {{ pagination.pages.length }}</span>
+  {% if pagination.href.next %}<a href="{{ pagination.href.next }}">раньше →</a>{% endif %}
+</nav>

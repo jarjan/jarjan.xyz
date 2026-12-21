@@ -1,0 +1,208 @@
+/* After the theme notes.jorj.me had in 2013 */
+body {
+  margin: 0;
+  font: 16px/1.6 Georgia, "Times New Roman", Times, serif;
+  color: #222;
+  background: #f2f2f2 url(/archive/tumblr/bg.gif) fixed;
+}
+
+.container {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+a {
+  padding: 1px 2px;
+  color: #0079a8;
+}
+
+a:hover {
+  color: #000;
+  background: #fff000 url(/archive/tumblr/bg_stripe.png);
+}
+
+.header {
+  margin-bottom: 1.25rem;
+  font: bold 0.75rem/2.25rem "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
+  background: #fff;
+}
+
+.header a {
+  display: inline-block;
+  margin-right: 1rem;
+  padding: 0 0.625rem;
+  color: #333;
+  text-decoration: none;
+}
+
+.header a[aria-current] {
+  color: #000;
+  background: #fff000;
+}
+
+.about {
+  margin: 0;
+  padding: 0 0 1.25rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.about::before {
+  content: "";
+  display: block;
+  height: 1.25rem;
+  margin-bottom: 1rem;
+  background: #19c2ff url(/archive/tumblr/bg_stripe.png);
+}
+
+.post {
+  padding: 2rem 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.meta {
+  margin-bottom: 1rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.meta p {
+  margin: 0;
+}
+
+.meta .meta__type,
+.title {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.meta .meta__type {
+  font-size: 1.75rem;
+  font-weight: 300;
+  line-height: 1.2;
+  color: #111;
+}
+
+.post__content {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.post__content > :first-child {
+  margin-top: 0;
+}
+
+.post__content > :last-child {
+  margin-bottom: 0;
+}
+
+.title {
+  margin: 0 0 1.25rem;
+  font-size: 2rem;
+  line-height: 1.35;
+}
+
+.title span {
+  padding: 0 6px;
+  background-color: #fff000;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+blockquote {
+  margin: 1rem 0;
+  padding-left: 1rem;
+  font-style: italic;
+  color: #555;
+  border-left: 4px solid #19c2ff;
+}
+
+.quote {
+  margin: 0;
+  padding: 0.75rem 1rem 0.75rem 5rem;
+  min-height: 38px;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  color: #111;
+  background:
+    url(/archive/tumblr/quote.png) 0.5rem 0.9rem no-repeat,
+    url(/archive/tumblr/bg_stripe.png);
+  border: 0;
+}
+
+.source {
+  text-align: right;
+}
+
+.chat p {
+  margin: 0;
+  padding: 0.5rem;
+  border-bottom: 1px solid #999;
+}
+
+.chat p:nth-child(odd) {
+  background: url(/archive/tumblr/bg_stripe.png);
+}
+
+.chat strong {
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+.tags {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.tags span {
+  margin-right: 0.5rem;
+}
+
+.list {
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.list time {
+  display: block;
+  font-size: 0.75rem;
+  color: #666;
+}
+
+main > .title {
+  margin-top: 2rem;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.5rem 0 3rem;
+}
+
+@media (min-width: 640px) {
+  .post {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    column-gap: 1.5rem;
+  }
+
+  .meta {
+    text-align: right;
+  }
+
+  .list li {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    align-items: baseline;
+  }
+}

@@ -1,0 +1,27 @@
+{% macro date(iso) -%}
+  {% set months = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"] -%}
+  <time datetime="{{ iso }}">{{ iso.slice(8) | int }} {{ months[iso.slice(5, 7) | int - 1] }} {{ iso.slice(0, 4) }}</time>
+{%- endmacro %}
+
+{% macro entry(post) %}
+<article class="post">
+  <div class="meta">
+    <p class="meta__type">{{ { text: "заметка", quote: "цитата", chat: "диалог" }[post.type] }}</p>
+    <p>{{ date(post.date) }}<br><a href="/archive/tumblr/post/{{ post.id }}/">ссылка</a></p>
+  </div>
+  <div class="post__content">
+    {% if post.title %}<h1 class="title"><span>{{ post.title }}</span></h1>{% endif %}
+    {% if post.type == "quote" %}
+      <blockquote class="quote">{{ post.body | safe }}</blockquote>
+      {% if post.source %}<p class="source">— {{ post.source | safe }}</p>{% endif %}
+    {% elif post.type == "chat" %}
+      <div class="chat">
+        {% for line in post.lines %}<p><strong>{{ line.name }}</strong> {{ line.text }}</p>{% endfor %}
+      </div>
+    {% else %}
+      {{ post.body | safe }}
+    {% endif %}
+    {% if post.tags %}<p class="tags">{% for tag in post.tags %}<span>#{{ tag }}</span> {% endfor %}</p>{% endif %}
+  </div>
+</article>
+{% endmacro %}

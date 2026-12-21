@@ -12,7 +12,7 @@ export default function (eleventyConfig) {
   // Archived versions, see src/archive/archive.11tydata.js
   for (const year of readdirSync("src/archive", { withFileTypes: true })) {
     if (!year.isDirectory()) continue;
-    eleventyConfig.addPassthroughCopy({ [`src/archive/${year.name}/static`]: year.name });
+    eleventyConfig.addPassthroughCopy({ [`src/archive/${year.name}/static`]: `archive/${year.name}` });
   }
   eleventyConfig.ignores.add("src/archive/*/static/**");
   eleventyConfig.ignores.add("src/archive/*/_layouts/**");

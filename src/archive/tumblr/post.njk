@@ -1,0 +1,14 @@
+---
+layout: ../archive/tumblr/_layouts/base.njk
+pagination:
+  data: posts
+  size: 1
+  alias: post
+permalink: "/archive/tumblr/post/{{ post.id }}/index.html"
+---
+{% import "./_layouts/macros.njk" as macros %}
+{{ macros.entry(post) }}
+<nav class="pager">
+  {% if pagination.href.previous %}<a href="{{ pagination.href.previous }}">← позже</a>{% endif %}
+  {% if pagination.href.next %}<a href="{{ pagination.href.next }}">раньше →</a>{% endif %}
+</nav>

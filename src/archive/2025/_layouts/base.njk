@@ -11,8 +11,8 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jarjan.xyz{{ page.url }}">
     <meta name="robots" content="noindex"/>
-    <link rel="icon" href="/2025/favicon.svg" type="image/svg+xml"/>
-    <link rel="stylesheet" href="/2025/css/styles.css"/>
+    <link rel="icon" href="/archive/2025/favicon.svg" type="image/svg+xml"/>
+    <link rel="stylesheet" href="/archive/2025/css/styles.css"/>
     <link rel="alternate" href="/feed.xml" type="application/atom+xml" title="Zharzhan Kulmyrza"/>
     <link rel="me" href="https://mastodon.social/@jarjan"/>
     <link rel="me" href="https://threads.net/@jarjanxyz"/>
@@ -20,7 +20,7 @@
   </head>
   <body>
     <header class="header">
-      <a href="/2025/" title="jarjan.xyz" class="header__logo">
+      <a href="/archive/2025/" title="jarjan.xyz" class="header__logo">
         <svg viewbox="0 0 295 295" xmlns="http://www.w3.org/2000/svg" width="40" height="40">
           <g fill="none" fill-rule="evenodd">
             <path fill="#5990dc" d="M0 0h295v295H0z"/>
@@ -59,26 +59,26 @@
         {% endif %}
       </p>
       <div class="header__links">
-        {% set blogRegExp = r/^\/2025\/blog\/.*/gm %}
+        {% set blogRegExp = r/^\/archive\/2025\/blog\/.*/gm %}
         {% if 'kk' in lang %}
-          <a href="/2025/kk" class="{{ ' active' if page.url == '/2025/kk/' or blogRegExp.test(page.url) }}">Блог</a>
-          <a href="/2025/kk/projects" class="{{ ' active' if page.url == '/2025/kk/projects/' }}">Жобалар</a>
+          <a href="/archive/2025/kk" class="{{ ' active' if page.url == '/archive/2025/kk/' or blogRegExp.test(page.url) }}">Блог</a>
+          <a href="/archive/2025/kk/projects" class="{{ ' active' if page.url == '/archive/2025/kk/projects/' }}">Жобалар</a>
         {% else %}
-          <a href="/2025/" class="{{ ' active' if page.url == '/2025/' or blogRegExp.test(page.url) }}">Blog</a>
-          <a href="/2025/projects" class="{{ ' active' if page.url == '/2025/projects/' }}">Projects</a>
+          <a href="/archive/2025/" class="{{ ' active' if page.url == '/archive/2025/' or blogRegExp.test(page.url) }}">Blog</a>
+          <a href="/archive/2025/projects" class="{{ ' active' if page.url == '/archive/2025/projects/' }}">Projects</a>
         {% endif %}
       </div>
-      {% if page.url == "/2025/" %}
-        <a href="/2025/kk" class="header__lang">Қазақша</a>
+      {% if page.url == "/archive/2025/" %}
+        <a href="/archive/2025/kk" class="header__lang">Қазақша</a>
       {% endif %}
-      {% if  page.url == "/2025/projects/" %}
-        <a href="/2025/kk/projects" class="header__lang">Қазақша</a>
+      {% if  page.url == "/archive/2025/projects/" %}
+        <a href="/archive/2025/kk/projects" class="header__lang">Қазақша</a>
       {% endif %}
-      {% if page.url === "/2025/kk/" %}
-        <a href="/2025/" class="header__lang">English</a>
+      {% if page.url === "/archive/2025/kk/" %}
+        <a href="/archive/2025/" class="header__lang">English</a>
       {% endif %}
-      {% if page.url == "/2025/kk/projects/" %}
-        <a href="/2025/projects" class="header__lang">English</a>
+      {% if page.url == "/archive/2025/kk/projects/" %}
+        <a href="/archive/2025/projects" class="header__lang">English</a>
       {% endif %}
     </header>
     <hr/>

@@ -1,0 +1,19 @@
+---
+layout: ../archive/tumblr/_layouts/base.njk
+title: архив
+---
+{% import "./_layouts/macros.njk" as macros %}
+{% set year = "" %}
+{% for post in posts %}
+  {% if post.date.slice(0, 4) != year %}
+    {% if year %}</ul>{% endif %}
+    {% set year = post.date.slice(0, 4) %}
+    <h1 class="title"><span>{{ year }}</span></h1>
+    <ul class="list">
+  {% endif %}
+  <li>
+    {{ macros.date(post.date) }}
+    <a href="/archive/tumblr/post/{{ post.id }}/">{{ post.name }}</a>
+  </li>
+{% endfor %}
+</ul>

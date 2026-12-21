@@ -160,7 +160,7 @@
   grid-template-columns: 1fr;
 }
 
-.project-list a::after {
+.project-list a[href^="http"]::after {
   content: "";
   display: inline-block;
   width: 0.5em;
@@ -168,10 +168,10 @@
   margin-left: 0.25em;
   vertical-align: 0.55em;
   background-color: var(--muted);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M2 1h7v7M9 1 1 9'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("/images/arrow.svg") center / contain no-repeat;
 }
 
-.project-list li:hover a::after {
+.project-list li:hover a[href^="http"]::after {
   background-color: currentColor;
 }
 

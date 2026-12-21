@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    {% set heading = post.name if post else title %}
+    <title>{{ (heading + " – ") if heading }}заметки Жаржана</title>
+    <meta name="description" content="Хеллоу! Тут автор делится с разными мыслями, капитанствует время от времени, а иногда вообще несет бред.">
+    <link rel="stylesheet" href="/archive/tumblr/styles.css">
+  </head>
+  <body>
+    <header class="header">
+      <nav class="container">
+        <a href="/archive/tumblr/"{% if page.url == "/archive/tumblr/" %} aria-current="page"{% endif %}>заметки Жаржана</a>
+        <a href="/archive/tumblr/archive/"{% if page.url == "/archive/tumblr/archive/" %} aria-current="page"{% endif %}>архив</a>
+      </nav>
+    </header>
+    <div class="container">
+      <p class="about">Хеллоу! Тут автор делится с разными мыслями, капитанствует время от времени, а иногда вообще несет бред.</p>
+      <main>
+        {{ content | safe }}
+      </main>
+    </div>
+  </body>
+</html>
