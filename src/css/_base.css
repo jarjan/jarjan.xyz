@@ -22,7 +22,7 @@
     --muted: #94a3b8;
     --accent: #7aa7e6;
     --accent-hover: #9ac4ff;
-    --tint: rgba(89, 144, 220, 0.25);
+    --tint: rgba(89, 144, 220, 0.16);
     --line: #424242;
   }
 }
@@ -107,6 +107,11 @@ a:hover {
   text-decoration-thickness: 0.075rem;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 hr {
   width: 100%;
   border: 0;
@@ -154,4 +159,19 @@ details > img {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+.sr-only--focusable:focus {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 0.75rem;
+  overflow: visible;
+  clip-path: none;
+  color: var(--text);
+  background-color: var(--bg);
+  box-shadow: var(--shadow);
 }

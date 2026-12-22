@@ -7,6 +7,8 @@ ownHeading: true
 noindex: true
 eleventyExcludeFromCollections: true
 permalink: /been/
+preloads:
+  - { href: "/been/world.json", as: "fetch", crossorigin: true }
 ---
 
 {% set regionCount = 0 %}

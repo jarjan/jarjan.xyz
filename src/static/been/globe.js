@@ -18,7 +18,14 @@
 
   const countryIds = new Set(places.countries.map((c) => c.id));
 
-  const topo = await (await fetch("/been/world.json")).json();
+  let topo;
+  try {
+    const res = await fetch("/been/world.json");
+    if (!res.ok) throw new Error(res.statusText);
+    topo = await res.json();
+  } catch {
+    return;
+  }
   const map = (() => {
     const { countries, divisions } = topo.objects;
     const collection = (features) => ({ type: "FeatureCollection", features });
@@ -149,9 +156,11 @@
 
     if (focus && focus.z > 0.05) {
       label.textContent = `${flags[focus.country]} ${focus.name}${focus.home ? " · Home" : ""}`;
-      label.style.left = `${canvas.offsetLeft + focus.x}px`;
-      label.style.top = `${canvas.offsetTop + focus.y}px`;
       label.hidden = false;
+      const half = label.offsetWidth / 2;
+      const x = Math.max(half, Math.min(size - half, focus.x));
+      label.style.left = `${canvas.offsetLeft + x}px`;
+      label.style.top = `${canvas.offsetTop + focus.y}px`;
     } else {
       label.hidden = true;
     }

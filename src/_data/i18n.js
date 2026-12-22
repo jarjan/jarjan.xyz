@@ -19,6 +19,8 @@ export default {
     nowIntro: 'What I am up to. Inspired by <a href="https://nownownow.com/about">nownownow.com</a>.',
     updated: "updated %s",
     readTime: "%s read",
+    skipToContent: "Skip to content",
+    langNames: { en: "English", kk: "Kazakh", ru: "Russian" },
   },
   kk: {
     name: "Жаржан Құлмырза",
@@ -40,5 +42,7 @@ export default {
     nowIntro: 'Қазір немен айналысып жүргендерім. <a href="https://nownownow.com/about">nownownow.com</a> идеясы бойынша.',
     updated: "%s жаңартылған",
     readTime: "оқу уақыты %s",
+    skipToContent: "Мазмұнға өту",
+    langNames: { en: "Ағылшынша", kk: "Қазақша", ru: "Орысша" },
   },
 };

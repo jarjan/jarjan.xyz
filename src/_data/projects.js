@@ -12,7 +12,7 @@ export default [
     url: "https://wordle.jarjan.xyz",
     description: {
       en: "clone of Wordle game in Kazakh language",
-      kk: "Wordle ойының қазақ тіліндегі клоны",
+      kk: "Wordle ойынының қазақ тіліндегі клоны",
     },
   },
   {

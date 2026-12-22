@@ -7,3 +7,27 @@
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+/css/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/js/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/been/geo.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/been/globe.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/been/world.json
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/avatar.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/favicon.*
+  Cache-Control: public, max-age=604800

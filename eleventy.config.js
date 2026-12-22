@@ -21,6 +21,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("lastUpdated", (posts) =>
     new Date(Math.max(...posts.map((post) => post.data.updated || post.date))),
   );
+  eleventyConfig.addFilter("shortDate", (date, lang) =>
+    lang === "kk" ? date.toLocaleDateString("kk-KZ") : date.toISOString().slice(0, 10),
+  );
   eleventyConfig.addFilter("monthYear", (date, lang) =>
     date.toLocaleDateString(lang === "kk" ? "kk-KZ" : "en-GB", { month: "long", year: "numeric" }),
   );

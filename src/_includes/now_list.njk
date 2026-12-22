@@ -4,7 +4,7 @@
   <ul class="post-list now-list">
   {%- for entry in now %}
     <li>
-      <time datetime="{{ entry.date | isoDate }}">{{ entry.date.toLocaleDateString("kk-KZ") }}</time>
+      <time datetime="{{ entry.date | isoDate }}">{{ entry.date | shortDate(lang) }}</time>
       <span class="now-list__text">
         {%- if entry.url %}<a href="{{ entry.url }}">{{ entry.text[lang] }}</a>{% else %}{{ entry.text[lang] }}{% endif -%}
       </span>

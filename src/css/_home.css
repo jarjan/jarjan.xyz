@@ -124,13 +124,7 @@
   color: var(--text);
 }
 
-.post-list a::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.post-list li:hover a {
+.post-list a:hover {
   color: var(--accent-hover);
   text-decoration-thickness: 0.075rem;
 }
@@ -171,7 +165,7 @@
   mask: url("/images/arrow.svg") center / contain no-repeat;
 }
 
-.project-list li:hover a[href^="http"]::after {
+.project-list a[href^="http"]:hover::after {
   background-color: currentColor;
 }
 

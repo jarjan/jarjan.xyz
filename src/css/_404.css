@@ -23,6 +23,10 @@
   color: #2f6bbf;
 }
 
+.postcard a:hover {
+  color: #003878;
+}
+
 .postcard__picture {
   display: flex;
   flex-direction: column;
