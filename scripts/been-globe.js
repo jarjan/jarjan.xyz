@@ -74,6 +74,7 @@ const ENGLISH = {
   "Wallonne Gewest": "Wallonia",
   "Hlavní město Praha": "Prague",
   Hovedstaden: "Capital Region of Denmark",
+  "Luxor Governate": "Luxor Governorate",
   Attiki: "Attica",
   "Noord-Holland": "North Holland",
   "Zuid-Holland": "South Holland",
