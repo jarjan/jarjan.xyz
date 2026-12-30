@@ -17,8 +17,8 @@
   <ul class="post-list">
   {%- for blogpost in collections.blog | reverse %}
     <li>
-      <time datetime="{{ blogpost.date | isoDate }}">{{ blogpost.date | shortDate(lang) }}</time>
-      <a href="{{ blogpost.url }}" lang="{{ blogpost.data.lang }}">{{ blogpost.data.title }}</a>
+      <time datetime="{{ blogpost.date | isoDate }}"><span id="date-{{ blogpost.fileSlug }}">{{ blogpost.date | shortDate(lang) }}</span></time>
+      <a href="{{ blogpost.url }}" lang="{{ blogpost.data.lang }}"><span id="post-{{ blogpost.fileSlug }}">{{ blogpost.data.title }}</span></a>
       <span class="badge" title="{{ t.langNames[blogpost.data.lang] or blogpost.data.lang }}">{{ blogpost.data.lang }}</span>
       <p class="post-list__desc" lang="{{ blogpost.data.lang }}">{{ blogpost.data.description }}</p>
     </li>

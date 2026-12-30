@@ -6,9 +6,9 @@ ownHeading: true
 
 <article class="post">
   <header>
-    <h1 class="post__title">{{ title }}</h1>
+    <h1 class="post__title"><span id="post-{{ page.fileSlug }}">{{ title }}</span></h1>
     <small>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date | shortDate(lang) }}</time>
+      <time datetime="{{ page.date | isoDate }}"><span id="date-{{ page.fileSlug }}">{{ page.date | shortDate(lang) }}</span></time>
       {%- if updated %}
         {%- set updatedTime %}<time datetime="{{ updated | isoDate }}">{{ updated | shortDate(lang) }}</time>{% endset %}
         · {{ t.updated | replace("%s", updatedTime) | safe }}

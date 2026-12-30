@@ -1,14 +1,61 @@
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }
 
   ::view-transition-group(*) {
-    animation-duration: 0.2s;
+    animation-duration: 0.25s;
+    animation-timing-function: ease-out;
   }
 
   .header {
     view-transition-name: header;
+  }
+
+  .content {
+    view-transition-name: main;
+  }
+
+  .footer {
+    view-transition-name: footer;
+  }
+
+  .intro__photo {
+    view-transition-name: avatar;
+  }
+
+  /* Keep morphing elements from passing over the header */
+  ::view-transition-group(header) {
+    z-index: 1;
+  }
+
+  /* Scoped so unrelated page IDs and headings don't become transition layers */
+  [id^="post-"],
+  [id^="date-"],
+  #now-title {
+    view-transition-name: attr(id type(<custom-ident>));
+  }
+
+  [id^="post-"],
+  #now-title {
+    view-transition-class: vt-text;
+  }
+
+  /* Preserve text aspect ratio when a title wraps differently across pages */
+  ::view-transition-group(.vt-text) {
+    overflow: clip;
+  }
+
+  ::view-transition-old(.vt-text),
+  ::view-transition-new(.vt-text) {
+    width: 100%;
+    height: auto;
   }
 
   html {
