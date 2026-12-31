@@ -7,7 +7,8 @@
 
 .post > p,
 .post > blockquote,
-.post > details {
+.post > details,
+.post > pre {
   margin: 0.25rem 0 1rem;
 }
 
@@ -19,6 +20,15 @@
 
 .post :is(p, li, blockquote) {
   text-wrap: pretty;
+}
+
+.post em {
+  padding: 0 0.1em;
+  font-family: var(--font-serif);
+  font-style: normal;
+  background: linear-gradient(transparent 60%, var(--highlight) 60%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .post h2 {
