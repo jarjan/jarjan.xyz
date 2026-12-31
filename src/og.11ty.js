@@ -5,7 +5,7 @@ import { Resvg } from "@resvg/resvg-js";
 
 const require = createRequire(import.meta.url);
 const font = (family, subset, weight) =>
-  readFileSync(require.resolve(`@fontsource/${family}/files/${family}-${subset}-${weight}-normal.woff`));
+  readFileSync(require.resolve(`@fontsource/${family}/files/${family}-${subset}-${weight}-normal.woff2`));
 
 // Satori only falls back between differently named fonts
 const subsets = ["latin", "latin-ext", "cyrillic", "cyrillic-ext"];

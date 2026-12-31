@@ -3,7 +3,7 @@ import pluginLightningCSS from "@11tyrocks/eleventy-plugin-lightningcss";
 import pluginSitemap from "@quasibit/eleventy-plugin-sitemap";
 import pluginTimeToRead from "eleventy-plugin-time-to-read";
 import { readdirSync } from "node:fs";
-import htmlmin from "html-minifier-terser";
+import { minify as minifyHtml } from "@swc/html";
 import pluginToc from "./_config/toc.js";
 
 export default function (eleventyConfig) {
@@ -28,15 +28,14 @@ export default function (eleventyConfig) {
     date.toLocaleDateString(lang === "kk" ? "kk-KZ" : "en-GB", { month: "long", year: "numeric" }),
   );
 
-  eleventyConfig.addTransform("htmlmin", function (content) {
+  eleventyConfig.addTransform("htmlmin", async function (content) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;
-    return htmlmin.minify(content, {
-      useShortDoctype: true,
-      removeComments: true,
-      collapseWhitespace: true,
-      minifyCSS: true,
-      minifyJS: true,
+    const { code } = await minifyHtml(content, {
+      collapseWhitespaces: "smart",
+      tagOmission: false,
+      quotes: true,
     });
+    return code;
   });
 
   eleventyConfig.addPlugin(pluginToc);
