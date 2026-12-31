@@ -79,6 +79,7 @@ const ENGLISH = {
   "Noord-Holland": "North Holland",
   "Zuid-Holland": "South Holland",
   "Al Wakra": "Al Wakrah",
+  Canarias: "Canary Islands",
   "Cataluña/Catalunya": "Catalonia",
   "Comunidad de Madrid": "Community of Madrid",
   "Comunitat Valenciana": "Valencian Community",

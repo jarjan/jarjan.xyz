@@ -29,7 +29,7 @@ const countries = [
   ["Uzbekistan", "UZ", "UZB", "860"],
 ];
 
-const divisions = [];
+const divisions = [["ES", "Canary Islands"]];
 
 const home = "Berlin";
 
