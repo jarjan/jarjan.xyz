@@ -28,8 +28,14 @@ preloads:
   </p>
 
   <figure class="globe">
-    <canvas class="globe__canvas" role="img" aria-label="Spinning globe with the countries, regions and cities I have visited highlighted. The full list follows."></canvas>
-    <p class="globe__label" hidden></p>
+    <div class="globe__stage">
+      <canvas class="globe__canvas" role="img" aria-label="Spinning globe with the countries, regions and cities I have visited highlighted. The full list follows."></canvas>
+      <div class="globe__controls" role="group" aria-label="Globe zoom">
+        <button type="button" class="globe__zoom" data-zoom="in" aria-label="Zoom in">+</button>
+        <button type="button" class="globe__zoom" data-zoom="out" aria-label="Zoom out" aria-disabled="true">−</button>
+      </div>
+      <p class="globe__label" hidden></p>
+    </div>
     <figcaption class="globe__legend">
       <span class="globe__key globe__key--home">Home</span>
       <span class="globe__key globe__key--city">City</span>

@@ -48,21 +48,67 @@
 }
 
 .globe {
-  position: relative;
   display: grid;
   justify-items: center;
   gap: 0.75rem;
   margin: 0;
 }
 
+.globe__stage {
+  position: relative;
+  width: 100%;
+  max-width: 28rem;
+}
+
 .globe__canvas {
   display: block;
   width: 100%;
-  max-width: 28rem;
   aspect-ratio: 1;
   cursor: grab;
   touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
+}
+
+.globe__controls {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.globe__zoom {
+  display: grid;
+  place-items: center;
+  min-inline-size: 1.75rem;
+  min-block-size: 1.75rem;
+  padding: 0;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--text);
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.globe__zoom:not([aria-disabled="true"]):hover {
+  color: var(--accent-hover);
+  border-color: var(--accent);
+}
+
+.globe__zoom[aria-disabled="true"] {
+  color: var(--muted);
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (pointer: coarse) {
+  .globe__zoom {
+    min-inline-size: 2.25rem;
+    min-block-size: 2.25rem;
+  }
 }
 
 .globe__canvas.is-pointing {
@@ -248,7 +294,7 @@
     top: 1.5rem;
   }
 
-  .globe__canvas {
+  .globe__stage {
     max-width: min(28rem, 100dvh - 6rem);
   }
 }

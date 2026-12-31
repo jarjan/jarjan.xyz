@@ -77,7 +77,6 @@ const cities = [
   ["Ljubljana", "SI", 46.06, 14.51],
   ["London", "GB", 51.51, -0.13],
   ["Luxor", "EG", 25.69, 32.64],
-  ["Madrid", "ES", 40.42, -3.7],
   ["Magdeburg", "DE", 52.13, 11.63],
   ["Moyynqum", "KZ", 44.29, 72.95],
   ["Munich", "DE", 48.14, 11.58],

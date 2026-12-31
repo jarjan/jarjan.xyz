@@ -4,6 +4,8 @@
   const figure = document.querySelector(".globe");
   const canvas = figure.querySelector(".globe__canvas");
   const label = figure.querySelector(".globe__label");
+  const zoomInBtn = figure.querySelector('[data-zoom="in"]');
+  const zoomOutBtn = figure.querySelector('[data-zoom="out"]');
   const buttons = [...document.querySelectorAll(".been__city")];
   const ctx = canvas.getContext("2d");
   const places = JSON.parse(document.getElementById("been-data").textContent);
@@ -14,6 +16,10 @@
   const SPIN = 6; // degrees per second
   const RESUME = 2500; // ms of calm before spinning again
   const FLIGHT = 900; // ms to turn to a city
+  const ZOOM_FLIGHT = 300; // ms to animate a zoom step
+  const MIN_ZOOM = 1;
+  const MAX_ZOOM = 4;
+  const ZOOM_STEP = 1.5;
   const MARGIN = 10; // px around the globe for city rings
 
   const countryIds = new Set(places.countries.map((c) => c.id));
@@ -51,7 +57,8 @@
   const projection = geoOrthographic().precision(1);
   const path = geoPath(projection, ctx);
 
-  const view = { lon: 40, lat: 32 };
+  const view = { lon: 40, lat: 32, zoom: 1 };
+  let targetZoom = 1;
   let size = 0;
   let dpr = 1;
   let colors = {};
@@ -103,17 +110,17 @@
   function draw() {
     const R = radius();
     const c = size / 2;
-    projection.rotate([-view.lon, -view.lat]).scale(R).translate([c, c]);
+    projection.rotate([-view.lon, -view.lat]).scale(R * view.zoom).translate([c, c]);
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, size, size);
+
+    ctx.save();
     ctx.beginPath();
-    path({ type: "Sphere" });
+    ctx.arc(c, c, R, 0, 2 * Math.PI);
     ctx.fillStyle = colors.sea;
     ctx.fill();
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = colors.rim;
-    ctx.stroke();
+    ctx.clip();
 
     fill(map.land, colors.land);
     fill(map.visited, colors.country);
@@ -127,13 +134,14 @@
       // z > 0 is the visible hemisphere
       city.z = sp0 * city.sinLat + cp0 * city.cosLat * Math.cos((city.lon - view.lon) * RAD);
       [city.x, city.y] = projection([city.lon, city.lat]);
+      city.visible = city.z > 0 && Math.hypot(city.x - c, city.y - c) <= R;
     }
     const focus = selected || hovered;
     // Home above other cities, focused city on top
     const order = cities
-      .filter((city) => city.z > 0 && city !== focus)
+      .filter((city) => city.visible && city !== focus)
       .sort((a, b) => a.home - b.home);
-    if (focus && focus.z > 0) order.push(focus);
+    if (focus && focus.visible) order.push(focus);
     ctx.fillStyle = colors.city;
     ctx.strokeStyle = colors.ring;
     for (const city of order) {
@@ -153,8 +161,15 @@
       ctx.stroke();
       ctx.fill();
     }
+    ctx.restore();
 
-    if (focus && focus.z > 0.05) {
+    ctx.beginPath();
+    ctx.arc(c, c, R, 0, 2 * Math.PI);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = colors.rim;
+    ctx.stroke();
+
+    if (focus && focus.visible && focus.z > 0.05) {
       label.textContent = `${flags[focus.country]} ${focus.name}${focus.home ? " · Home" : ""}`;
       label.hidden = false;
       const half = label.offsetWidth / 2;
@@ -174,13 +189,13 @@
     const dt = Math.min(now - last, 100) / 1000;
     last = now;
     if (flight) {
-      const t = Math.min((now - flight.start) / FLIGHT, 1);
+      const t = Math.min((now - flight.start) / flight.duration, 1);
       const e = t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
       for (const k in flight.to) view[k] = flight.from[k] + flight.to[k] * e;
       if (t === 1) flight = null;
     } else if (spinning()) {
       const ease = Math.min(Math.max((now - calmSince - RESUME) / 1000, 0), 1);
-      view.lon = ((view.lon - SPIN * ease * dt + 540) % 360) - 180;
+      view.lon = ((view.lon - (SPIN / view.zoom) * ease * dt + 540) % 360) - 180;
     }
     draw();
     if (animating()) request();
@@ -202,11 +217,41 @@
       const lat = Math.max(-60, Math.min(60, city.lat));
       if (reduceMotion.matches) {
         flight = null;
-        Object.assign(view, { lon: city.lon, lat });
+        Object.assign(view, { lon: city.lon, lat, zoom: targetZoom });
       } else {
         const dLon = ((city.lon - view.lon + 540) % 360) - 180;
-        flight = { start: performance.now(), from: { ...view }, to: { lon: dLon, lat: lat - view.lat } };
+        flight = {
+          start: performance.now(),
+          duration: FLIGHT,
+          from: { ...view },
+          to: { lon: dLon, lat: lat - view.lat, zoom: targetZoom - view.zoom },
+        };
       }
+    }
+    request();
+  }
+
+  function updateZoomButtons() {
+    zoomInBtn.setAttribute("aria-disabled", String(targetZoom >= MAX_ZOOM));
+    zoomOutBtn.setAttribute("aria-disabled", String(targetZoom <= MIN_ZOOM));
+  }
+
+  function zoomBy(factor) {
+    const next = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, targetZoom * factor));
+    if (next === targetZoom) return;
+    targetZoom = next;
+    calmSince = performance.now();
+    updateZoomButtons();
+    if (reduceMotion.matches) {
+      flight = null;
+      view.zoom = targetZoom;
+    } else {
+      flight = {
+        start: performance.now(),
+        duration: ZOOM_FLIGHT,
+        from: { ...view },
+        to: { zoom: targetZoom - view.zoom },
+      };
     }
     request();
   }
@@ -219,7 +264,7 @@
     let bestDist = reach;
     for (const city of cities) {
       const d = Math.hypot(city.x - x, city.y - y);
-      if (city.z > 0 && d < bestDist) [best, bestDist] = [city, d];
+      if (city.visible && d < bestDist) [best, bestDist] = [city, d];
     }
     return best;
   }
@@ -228,7 +273,11 @@
     if (event.button !== 0) return;
     canvas.setPointerCapture(event.pointerId);
     drag = { x: event.clientX, y: event.clientY, lon: view.lon, lat: view.lat, moved: false };
-    flight = null;
+    if (flight) {
+      flight = null;
+      targetZoom = view.zoom;
+      updateZoomButtons();
+    }
     canvas.classList.add("is-dragging");
   });
 
@@ -246,7 +295,7 @@
     const dy = event.clientY - drag.y;
     if (!drag.moved && Math.hypot(dx, dy) < 4) return;
     drag.moved = true;
-    const R = radius();
+    const R = radius() * view.zoom;
     view.lon = ((drag.lon - dx / R / RAD + 540) % 360) - 180;
     view.lat = Math.max(-80, Math.min(80, drag.lat + dy / R / RAD));
     request();
@@ -280,6 +329,15 @@
     });
   }
 
+  zoomInBtn.addEventListener("click", () => {
+    if (zoomInBtn.getAttribute("aria-disabled") === "true") return;
+    zoomBy(ZOOM_STEP);
+  });
+  zoomOutBtn.addEventListener("click", () => {
+    if (zoomOutBtn.getAttribute("aria-disabled") === "true") return;
+    zoomBy(1 / ZOOM_STEP);
+  });
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && selected) select(null);
   });
@@ -296,5 +354,6 @@
   reduceMotion.addEventListener("change", request);
 
   readColors();
+  updateZoomButtons();
   resize();
 })();
