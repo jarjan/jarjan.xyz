@@ -1,6 +1,14 @@
 // Newest first; the first one shows on the home page. url is optional.
 export default [
   {
+    date: new Date("2027-01-01"),
+    url: '/blog/2026/',
+    text: {
+      en: "entering 2027",
+      kk: "жаңа 2027 жылды бастадық",
+    },
+  },
+  {
     date: new Date("2026-12-13"),
     url: 'https://github.com/jarjan/sundaycoding/tree/master/adventodcode/2026',
     text: {
