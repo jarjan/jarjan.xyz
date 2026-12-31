@@ -26,7 +26,7 @@ export const data = {
 
 export async function render({ post, i18n }) {
   const t = i18n[post.data.lang === "kk" ? "kk" : "en"];
-  const title = post.data.title;
+  const { title, description } = post.data;
   const svg = await satori(
     h(
       "div",
@@ -52,14 +52,30 @@ export async function render({ post, i18n }) {
       ),
       h(
         "div",
-        {
-          fontFamily: family("serif"),
-          fontWeight: 700,
-          fontSize: title.length > 40 ? 64 : 80,
-          lineHeight: 1.15,
-          color: "#0f172a",
-        },
-        title,
+        { display: "flex", flexDirection: "column", gap: 24 },
+        h(
+          "div",
+          {
+            fontFamily: family("serif"),
+            fontWeight: 700,
+            fontSize: title.length > 40 ? 56 : 72,
+            lineHeight: 1.15,
+            color: "#0f172a",
+          },
+          title,
+        ),
+        ...(description
+          ? [
+              h(
+                "div",
+                {
+                  fontSize: 32,
+                  lineHeight: 1.4,
+                },
+                description,
+              ),
+            ]
+          : []),
       ),
       h(
         "div",
