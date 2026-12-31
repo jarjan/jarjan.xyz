@@ -1,10 +1,9 @@
-// footer: false hides a profile from the footer only
 export default [
-  { name: "github", url: "https://github.com/jarjan" },
-  { name: "linkedin", url: "https://linkedin.com/in/zharzhan" },
-  { name: "bluesky", url: "https://bsky.app/profile/jarjan.xyz" },
-  { name: "threads", url: "https://threads.com/@jarjanxyz" },
-  { name: "telegram", url: "https://t.me/zharzhan" },
-  { name: "mastodon", url: "https://mastodon.social/@jarjan", footer: false },
-  { name: "sifa", url: "https://sifa.id/p/jarjan.xyz", footer: false },
+  { name: "GitHub", handle: "@jarjan", url: "https://github.com/jarjan" },
+  { name: "LinkedIn", handle: "in/zharzhan", url: "https://linkedin.com/in/zharzhan" },
+  { name: "Bluesky", handle: "@jarjan.xyz", url: "https://bsky.app/profile/jarjan.xyz" },
+  { name: "Threads", handle: "@jarjanxyz", url: "https://threads.com/@jarjanxyz" },
+  { name: "Telegram", handle: "@zharzhan", url: "https://t.me/zharzhan" },
+  { name: "Mastodon", handle: "@jarjan@mastodon.social", url: "https://mastodon.social/@jarjan" },
+  { name: "Sifa", handle: "@jarjan.xyz", url: "https://sifa.id/p/jarjan.xyz" },
 ];

@@ -53,9 +53,9 @@
     {# Wait for content before first paint and view transitions #}
     <link rel="expect" href="#main" blocking="render"/>
     <link rel="alternate" href="/feed.xml" type="application/atom+xml" title="Zharzhan Kulmyrza"/>
-    {% for social in socials %}{% if social.footer === false %}
+    {% for social in socials %}
     <link rel="me" href="{{ social.url }}"/>
-    {% endif %}{% endfor %}
+    {% endfor %}
   </head>
   <body>
     <a href="#main" class="sr-only sr-only--focusable">{{ t.skipToContent }}</a>
@@ -95,15 +95,24 @@
       <div class="footer__copy">
         {% if lang == 'kk' %}
           <span aria-hidden="true">🇰🇿</span> Қазақстанда туып өстім.
-          <span aria-hidden="true">🇩🇪</span> <a href="/been/"{% if page.url == '/been/' %} aria-current="page"{% endif %}>Германияда</a> код жазып өмір сүремін. <br/> © Жаржан Құлмырза {{ currentYear }} · <a href="/archive/"{% if page.url == '/archive/' %} aria-current="page"{% endif %}>Ескі сайттарым</a>
+          <span aria-hidden="true">🇩🇪</span> Германияда код жазып өмір сүремін.
+          <br/>
+          © Жаржан Құлмырза {{ currentYear }}
         {% else %}
           Born and raised in
-          <span aria-hidden="true">🇰🇿</span> Kazakhstan. Living and coding in
-          <span aria-hidden="true">🇩🇪</span> <a href="/been/"{% if page.url == '/been/' %} aria-current="page"{% endif %}>Germany</a>. <br/> © Zharzhan Kulmyrza {{ currentYear }} · <a href="/archive/"{% if page.url == '/archive/' %} aria-current="page"{% endif %}>Old websites</a>
+          <span aria-hidden="true">🇰🇿</span> Kazakhstan.
+          Living and coding in <span aria-hidden="true">🇩🇪</span> Germany.
+          <br/>
+          © Zharzhan Kulmyrza {{ currentYear }}
         {% endif %}
       </div>
       <div class="footer__links">
-        {% include 'contacts_links.njk' %}
+        <a href="mailto:hey@jarjan.xyz"><strong>hey@jarjan.xyz</strong></a>
+        <br/>
+        <a href="{{ t.nowUrl }}"{% if page.url == t.nowUrl %} aria-current="page"{% endif %}>{{ t.now }}</a>
+        <a href="/been/"{% if page.url == '/been/' %} aria-current="page"{% endif %}>{{ t.been }}</a>
+        <a href="/archive/"{% if page.url == '/archive/' %} aria-current="page"{% endif %}>{{ t.archive }}</a>
+        <a href="{{ t.contactUrl }}"{% if page.url == t.contactUrl %} aria-current="page"{% endif %}>{{ t.contact }}</a>
       </div>
     </footer>
     <script type="application/ld+json">

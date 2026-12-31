@@ -131,6 +131,10 @@ body > .disclaimer {
   margin-left: 0.5rem;
 }
 
+.footer__links a[aria-current="page"] {
+  color: var(--text);
+}
+
 @media (min-width: 640px) {
   .footer__links {
     text-align: right;

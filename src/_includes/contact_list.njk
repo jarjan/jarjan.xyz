@@ -1,0 +1,12 @@
+<section id="contact">
+  <h2>{{ t.contact }}</h2>
+  <p class="now__intro">{{ t.contactIntro | safe }}</p>
+  <ul class="post-list project-list" role="list">
+  {%- for social in socials %}
+    <li>
+      <a href="{{ social.url }}" rel="me">{{ social.name }}</a>
+      <span class="project-list__desc">{{ social.handle }}</span>
+    </li>
+  {%- endfor %}
+  </ul>
+</section>
