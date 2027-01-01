@@ -15,31 +15,28 @@
 }
 ---
 <?xml version="1.0" encoding="UTF-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom">
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>{{ metadata.title }}</title>
   <subtitle>{{ metadata.subtitle }}</subtitle>
-  <link href="{{ metadata.feedUrl }}" rel="self" />
-  <link href="{{ metadata.url }}" />
-  <updated>{{
-    collections.blog | lastUpdated | dateToRfc3339
-  }}</updated>
+  <link href="{{ metadata.feedUrl }}" rel="self" type="application/atom+xml" />
+  <link href="{{ metadata.url }}" rel="alternate" type="text/html" />
+  <updated>{{ collections.blog | lastUpdated | dateToRfc3339 }}</updated>
   <id>{{ metadata.url }}</id>
+  <icon>{{ metadata.url }}favicon.png</icon>
   <author>
     <name>{{ metadata.author.name }}</name>
     <email>{{ metadata.author.email }}</email>
   </author>
-  {%- for post in collections.blog | reverse %} {% set absolutePostUrl %}{{ post.url | url | absoluteUrl(metadata.url)
-  }}{% endset %}
+  {%- for post in collections.blog | reverse %}
+  {%- set absolutePostUrl %}{{ post.url | url | absoluteUrl(metadata.url) }}{% endset %}
   <entry xml:lang="{{ post.data.lang }}">
     <title>{{ post.data.title }}</title>
-    <link href="{{ absolutePostUrl }}" />
+    <link href="{{ absolutePostUrl }}" rel="alternate" type="text/html" />
+    <published>{{ post.date | dateToRfc3339 }}</published>
     <updated>{{ (post.data.updated or post.date) | dateToRfc3339 }}</updated>
     <id>{{ absolutePostUrl }}</id>
     <summary>{{ post.data.description }}</summary>
-    <content
-      type="html"
-      >{{ post.templateContent | htmlToAbsoluteUrls(absolutePostUrl) }}</content
-    >
+    <content type="html">{{ post.content | htmlToAbsoluteUrls(absolutePostUrl) }}</content>
   </entry>
   {%- endfor %}
 </feed>
