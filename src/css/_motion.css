@@ -68,13 +68,13 @@
     animation: wave 1.2s ease-in-out 0.4s;
   }
 
-  .header__logo svg,
+  .header__home svg,
   .intro__photo,
   .postcard {
     transition: transform 0.3s ease;
   }
 
-  .header__logo:hover svg,
+  .header__home:hover svg,
   .intro__photo:hover,
   .postcard:hover {
     transform: rotate(0);

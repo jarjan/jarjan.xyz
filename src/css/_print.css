@@ -11,11 +11,10 @@
     display: block;
   }
 
-  .header__links,
   .header__lang,
+  .footer__nav,
   .subscribe,
-  .toc,
-  body > hr:first-of-type {
+  .toc {
     display: none;
   }
 

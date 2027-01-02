@@ -14,6 +14,7 @@ export default {
     disclaimerText:
       "<strong>AI/LLM usage disclaimer.</strong><br>Parts of this site's source code were written with the help of AI tools. All texts are written by me.",
     contents: "Contents",
+    siteNav: "Site",
     now: "Now",
     nowUrl: "/now/",
     nowIntro: 'What I am up to. Inspired by <a href="https://nownownow.com/about">nownownow.com</a>.',
@@ -43,6 +44,7 @@ export default {
     disclaimerText:
       "<strong>ЖИ/LLM қолданысы туралы дисклеймер.</strong><br>Бұл сайттың кодының кейбір бөлігі ЖИ құралдарының көмегімен жазылған. Ал мәтіндерді болса өзім жаздым.",
     contents: "Мазмұны",
+    siteNav: "Сайт",
     now: "Қазір",
     nowUrl: "/kk/now/",
     nowIntro: 'Қазір немен айналысып жүргендерім. <a href="https://nownownow.com/about">nownownow.com</a> идеясы бойынша.',

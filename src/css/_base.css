@@ -99,7 +99,7 @@ a {
 }
 
 /* :where() keeps these as weak as plain `a`, so a:hover still wins */
-:where(.header__links, .subscribe, .toc, .footer) a,
+:where(.subscribe, .toc, .footer) a,
 a:where(.header__lang) {
   color: var(--muted);
 }

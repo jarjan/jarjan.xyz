@@ -60,29 +60,21 @@
   <body>
     <a href="#main" class="sr-only sr-only--focusable">{{ t.skipToContent }}</a>
     <header class="header">
-      <a href="/" title="jarjan.xyz" class="header__logo">
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" aria-hidden="true">
-          <rect width="100" height="100" fill="#fff"/>
-          <g fill="#0f172a"><path transform="translate(24.90 68.18) scale(0.0715 -0.0715)" d="M61 -146.2Q11.9 -146.2 -18.8 -130.2Q-49.6 -114.2 -54.9 -81.2Q-49.4 -49.2 -31 -33.7Q-12.5 -18.1 15.6 -18.1Q44 -18.1 61.6 -28Q79.1 -37.8 102.4 -64L136.3 -97.5L119.8 -98.2H140.2L132.5 -99.5Q133.9 -72.8 133.7 -47.1Q133.5 -21.5 132.5 7.7Q131.5 36.9 131.2 72.9Q130.9 108.8 130.9 155.1Q130.9 185.2 130.9 215.8Q130.9 246.3 130.6 279.9Q130.2 313.6 130.1 352.3Q129.9 391.1 129.9 436.8Q129.9 482.4 129.4 536.8Q128.9 591.2 127.9 657.3H303.8Q302.8 583.1 302.3 510Q301.8 436.9 301.8 360.7V193.1Q301.8 135.7 297.6 95.3Q293.3 55 284.2 25.8Q275.1 -3.3 262.1 -25.3Q249.2 -47.3 233.9 -66.6Q199.3 -107.7 156.8 -126.9Q114.4 -146.2 61 -146.2Z M35.8 593.2V657.3H383.1V593.2L245.2 585.2H176.8Z"/><path transform="translate(72.54 68.18) scale(-0.0715 -0.0715)" d="M31.3 -235.2Q-4.6 -235.2 -29.4 -226.1Q-54.2 -216.9 -69.3 -200.2Q-84.5 -183.5 -90.7 -161.9Q-84 -126.8 -65 -108.1Q-45.9 -89.4 -14.4 -89.4Q15.6 -89.4 34.1 -106.3Q52.6 -123.2 64.3 -153.3L85 -200.9L70.2 -196.1H89.1L78.5 -193.3Q83.6 -181.3 86.4 -170.2Q89.2 -159.1 90.7 -141.5Q94.5 -111.5 92.7 -73Q90.9 -34.5 88.3 15Q85.7 64.4 85.7 127.3V267.7Q85.7 302.9 85.2 331Q84.7 359.2 83.7 389.4L17.7 393.4V446.6L215 506.5L252.2 500.8L250.2 361.8V75.3Q250.2 13.8 244.4 -29.1Q238.6 -72 226.2 -102.8Q213.8 -133.5 192.8 -158.4Q162 -196.6 120.8 -215.9Q79.5 -235.2 31.3 -235.2Z"/></g>
-          <g fill="#c40f25"><path transform="translate(72.54 68.18) scale(-0.0715 -0.0715)" d="M165.2 577.8Q128 577.8 103.2 601.4Q78.4 625 78.4 660.8Q78.4 696.5 103.2 720.1Q128 743.7 165.2 743.7Q202.7 743.7 227.9 720.1Q253.1 696.5 253.1 660.8Q253.1 625 227.9 601.4Q202.7 577.8 165.2 577.8Z"/></g>
-        </svg>
-        <span class="sr-only">{{ t.name }}</span>
-      </a>
-      {% if ownHeading %}
-        <p class="header__name">{{ t.name }}</p>
-      {% else %}
-        <h1 class="header__name">{{ t.name }}</h1>
-      {% endif %}
-      <nav class="header__links">
-        {% set isBlog = page.url == t.blogUrl or page.url.startsWith('/blog/') %}
-        <a href="{{ t.blogUrl }}" class="{{ 'active' if isBlog }}" {% if page.url == t.blogUrl %}aria-current="page"{% endif %}>{{ t.blog }}</a>
-        <a href="{{ t.projectsUrl }}" class="{{ 'active' if page.url == t.projectsUrl }}" {% if page.url == t.projectsUrl %}aria-current="page"{% endif %}>{{ t.projects }}</a>
-      </nav>
+      {% set brandTag = 'p' if ownHeading else 'h1' %}
+      <{{ brandTag }} class="header__name">
+        <a href="{{ t.blogUrl }}" class="header__home"{% if page.url == t.blogUrl %} aria-current="page"{% endif %}>
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" aria-hidden="true">
+            <rect width="100" height="100" fill="#fff"/>
+            <g fill="#0f172a"><path transform="translate(24.90 68.18) scale(0.0715 -0.0715)" d="M61 -146.2Q11.9 -146.2 -18.8 -130.2Q-49.6 -114.2 -54.9 -81.2Q-49.4 -49.2 -31 -33.7Q-12.5 -18.1 15.6 -18.1Q44 -18.1 61.6 -28Q79.1 -37.8 102.4 -64L136.3 -97.5L119.8 -98.2H140.2L132.5 -99.5Q133.9 -72.8 133.7 -47.1Q133.5 -21.5 132.5 7.7Q131.5 36.9 131.2 72.9Q130.9 108.8 130.9 155.1Q130.9 185.2 130.9 215.8Q130.9 246.3 130.6 279.9Q130.2 313.6 130.1 352.3Q129.9 391.1 129.9 436.8Q129.9 482.4 129.4 536.8Q128.9 591.2 127.9 657.3H303.8Q302.8 583.1 302.3 510Q301.8 436.9 301.8 360.7V193.1Q301.8 135.7 297.6 95.3Q293.3 55 284.2 25.8Q275.1 -3.3 262.1 -25.3Q249.2 -47.3 233.9 -66.6Q199.3 -107.7 156.8 -126.9Q114.4 -146.2 61 -146.2Z M35.8 593.2V657.3H383.1V593.2L245.2 585.2H176.8Z"/><path transform="translate(72.54 68.18) scale(-0.0715 -0.0715)" d="M31.3 -235.2Q-4.6 -235.2 -29.4 -226.1Q-54.2 -216.9 -69.3 -200.2Q-84.5 -183.5 -90.7 -161.9Q-84 -126.8 -65 -108.1Q-45.9 -89.4 -14.4 -89.4Q15.6 -89.4 34.1 -106.3Q52.6 -123.2 64.3 -153.3L85 -200.9L70.2 -196.1H89.1L78.5 -193.3Q83.6 -181.3 86.4 -170.2Q89.2 -159.1 90.7 -141.5Q94.5 -111.5 92.7 -73Q90.9 -34.5 88.3 15Q85.7 64.4 85.7 127.3V267.7Q85.7 302.9 85.2 331Q84.7 359.2 83.7 389.4L17.7 393.4V446.6L215 506.5L252.2 500.8L250.2 361.8V75.3Q250.2 13.8 244.4 -29.1Q238.6 -72 226.2 -102.8Q213.8 -133.5 192.8 -158.4Q162 -196.6 120.8 -215.9Q79.5 -235.2 31.3 -235.2Z"/></g>
+            <g fill="#c40f25"><path transform="translate(72.54 68.18) scale(-0.0715 -0.0715)" d="M165.2 577.8Q128 577.8 103.2 601.4Q78.4 625 78.4 660.8Q78.4 696.5 103.2 720.1Q128 743.7 165.2 743.7Q202.7 743.7 227.9 720.1Q253.1 696.5 253.1 660.8Q253.1 625 227.9 601.4Q202.7 577.8 165.2 577.8Z"/></g>
+          </svg>
+          <span>{{ t.name }}</span>
+        </a>
+      </{{ brandTag }}>
       {% if translation %}
         <a href="{{ translation }}" class="header__lang" hreflang="{{ 'en' if lang == 'kk' else 'kk' }}" lang="{{ 'en' if lang == 'kk' else 'kk' }}">{{ t.translationLabel }}</a>
       {% endif %}
     </header>
-    <hr/>
     <main class="content" id="main">
       {{ content | safe }}
     </main>
@@ -92,27 +84,33 @@
     {% endif %}
     <hr/>
     <footer class="footer">
-      <div class="footer__copy">
-        {% if lang == 'kk' %}
-          <span aria-hidden="true">🇰🇿</span> Қазақстанда туып өстім.
-          <span aria-hidden="true">🇩🇪</span> Германияда код жазып өмір сүремін.
-          <br/>
-          © Жаржан Құлмырза {{ currentYear }}
-        {% else %}
-          Born and raised in
-          <span aria-hidden="true">🇰🇿</span> Kazakhstan.
-          Living and coding in <span aria-hidden="true">🇩🇪</span> Germany.
-          <br/>
-          © Zharzhan Kulmyrza {{ currentYear }}
-        {% endif %}
-      </div>
-      <div class="footer__links">
-        <a href="mailto:hey@jarjan.xyz"><strong>hey@jarjan.xyz</strong></a>
-        <br/>
-        <a href="{{ t.nowUrl }}"{% if page.url == t.nowUrl %} aria-current="page"{% endif %}>{{ t.now }}</a>
-        <a href="/been/"{% if page.url == '/been/' %} aria-current="page"{% endif %}>{{ t.been }}</a>
-        <a href="/archive/"{% if page.url == '/archive/' %} aria-current="page"{% endif %}>{{ t.archive }}</a>
-        <a href="{{ t.contactUrl }}"{% if page.url == t.contactUrl %} aria-current="page"{% endif %}>{{ t.contact }}</a>
+      <nav class="footer__nav" aria-label="{{ t.siteNav }}">
+        {% set isBlog = page.url == t.blogUrl or page.url.startsWith('/blog/') %}
+        <ul>
+          <li><a href="{{ t.blogUrl }}"{% if isBlog %} class="active"{% endif %}{% if page.url == t.blogUrl %} aria-current="page"{% endif %}>{{ t.blog }}</a></li>
+          <li><a href="{{ t.projectsUrl }}"{% if page.url == t.projectsUrl %} aria-current="page"{% endif %}>{{ t.projects }}</a></li>
+          <li><a href="{{ t.nowUrl }}"{% if page.url == t.nowUrl %} aria-current="page"{% endif %}>{{ t.now }}</a></li>
+          <li><a href="/been/"{% if page.url == '/been/' %} aria-current="page"{% endif %}>{{ t.been }}</a></li>
+          <li><a href="/archive/"{% if page.url == '/archive/' %} aria-current="page"{% endif %}>{{ t.archive }}</a></li>
+          <li><a href="{{ t.contactUrl }}"{% if page.url == t.contactUrl %} aria-current="page"{% endif %}>{{ t.contact }}</a></li>
+        </ul>
+      </nav>
+      <div class="footer__meta">
+        <div class="footer__copy">
+          {% if lang == 'kk' %}
+            <span aria-hidden="true">🇰🇿</span> Қазақстанда туып өстім.
+            <span aria-hidden="true">🇩🇪</span> Германияда код жазып өмір сүремін.
+            <br/>
+            © Жаржан Құлмырза {{ currentYear }}
+          {% else %}
+            Born and raised in
+            <span aria-hidden="true">🇰🇿</span> Kazakhstan.
+            Living and coding in <span aria-hidden="true">🇩🇪</span> Germany.
+            <br/>
+            © Zharzhan Kulmyrza {{ currentYear }}
+          {% endif %}
+        </div>
+        <a href="mailto:hey@jarjan.xyz" class="footer__email"><strong>hey@jarjan.xyz</strong></a>
       </div>
     </footer>
     <script type="application/ld+json">
